@@ -9,8 +9,8 @@ class Solution:
         # Hint: subtract max(z) for numerical stability before computing exp
         # return np.round(your_answer, 4)
 
-        z = z - np.max(z, axis =0)
-        ex = np.exp(z)
-        res = ex / np.sum(ex, axis = 0, keepdims = True)
-        return np.round(res, decimals = 4)
-        pass
+        z = z - max(z)
+
+        probs = np.exp(z)/np.sum(np.exp(z))
+
+        return np.round(probs, 4)
